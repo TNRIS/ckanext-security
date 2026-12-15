@@ -65,7 +65,10 @@
 
         showError()
       },
-      complete: function () {
+      complete: function (xhr) {
+        if (xhr.responseJSON && xhr.responseJSON.mfaCodeValid === true) {
+          return
+        }
         buttons.prop('disabled', false)
       }
     })
